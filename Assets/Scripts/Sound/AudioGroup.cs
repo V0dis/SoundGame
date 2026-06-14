@@ -1,6 +1,13 @@
-﻿public static class AudioGroup
+﻿using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Audio;
+
+[System.Serializable]
+public class AudioGroup
 {
-    public const string Master = "Master";
-    public const string Music = "Music";
-    public const string SFX = "SFX";
+    [SerializeField] private AudioMixerGroup _mixerGroup;
+    [SerializeField] private List<Audio> _audios = new List<Audio>();
+    
+    public AudioMixerGroup MixerGroup => _mixerGroup;
+    public List<Audio> Audios => _audios;
 }

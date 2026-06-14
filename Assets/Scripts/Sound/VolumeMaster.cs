@@ -5,56 +5,60 @@ using UnityEngine.UI;
 
 public class VolumeMaster : MonoBehaviour
 {
-    [SerializeField] private AudioMixer mixer;
+    [SerializeField] private AudioMixer _mixer;
+    [SerializeField] private AudioSlider _masterSlider;
+    [SerializeField] private AudioSlider[] _otherSliders;
 
-    [Space]
-    [SerializeField] private Slider _masterSlider;
-    [SerializeField] private Slider _musicSlider;
-    [SerializeField] private Slider _sfxSlider;
-    
     private float MinVolumeDb = -80f;
     private float _dataMasterVolume;
     private float _minVolume = 0.01f;
 
     private void Start()
     {
-        _dataMasterVolume = _masterSlider.value;
-    }
-
-    private bool _isMuted => _masterSlider.value <= _minVolume;
-    
-    public void SetMusicVolume(float value) => SetVolume(AudioGroup.Music, value);
-    public void SetSFXVolume(float value) => SetVolume(AudioGroup.SFX, value);
-
-    public void SetMasterVolume(float value)
-    {
-        if (_isMuted == false)
-            _dataMasterVolume = value;
+        _dataMasterVolume = _masterSlider.Slider.value;
         
-        SetVolume(AudioGroup.Master, value);
+        foreach (var audioSlider in _otherSliders)
+        {
+            audioSlider.Slider.onValueChanged.AddListener(value => SetVolume(audioSlider.Group, value));
+        }
+
+        _masterSlider.Slider.onValueChanged.AddListener(value =>
+        {
+            if (_isMuted == false) 
+                _dataMasterVolume = value;
+            
+            SetVolume(_masterSlider.Group, value);
+        });
     }
+
+    private void InitializeSliders()
+    {
+        
+    }
+
+    private bool _isMuted => _masterSlider.Slider.value <= _minVolume;
    
     public void ToggleMute()
     {
         if (_isMuted)
-            _masterSlider.value = _dataMasterVolume;
+            _masterSlider.Slider.value = _dataMasterVolume;
         else
-            _masterSlider.value = 0;
+            _masterSlider.Slider.value = 0;
     }
     
-    private void SetVolume(string parameterName, float linearValue)
+    private void SetVolume(AudioMixerGroup audioMixerGroup, float linearValue)
     {
-        if (mixer == null) 
+        if (_mixer == null) 
             return;
         
         if (linearValue <= _minVolume)
         {
-            mixer.SetFloat(parameterName, MinVolumeDb);
+            _mixer.SetFloat(audioMixerGroup.name, MinVolumeDb);
         }
         else
         {
             float dB = 20 * Mathf.Log10(linearValue);
-            mixer.SetFloat(parameterName, dB);
+            _mixer.SetFloat(audioMixerGroup.name, dB);
         }
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class ButtonSound : MonoBehaviour
 {
+    [SerializeField] private AudioPlayer audioPlayer;
     [SerializeField] private AudioID clickSound = AudioID.SFX_ButtonClick;
     
     private void Awake()
@@ -11,10 +12,7 @@ public class ButtonSound : MonoBehaviour
         {
             button.onClick.AddListener(() => 
             {
-                if (AudioPlayer.Instance != null)
-                {
-                    AudioPlayer.Instance.StartSound(clickSound);
-                }
+                audioPlayer.StartSound(clickSound);
             });
         }
     }

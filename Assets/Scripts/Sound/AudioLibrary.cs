@@ -4,34 +4,25 @@ using UnityEngine.Audio;
 
 public class AudioLibrary : MonoBehaviour
 {
-    [Header("Music")]
-    [SerializeField] private AudioMixerGroup _mixerGroupMusic;
-    [SerializeField] private List<Audio> _audiosMusic = new List<Audio>();
-    
-    [Header("SFX")]
-    [SerializeField] private AudioMixerGroup _mixerGroupSFX;
-    [SerializeField] private List<Audio> _audiosSFX = new List<Audio>();
+    [SerializeField] private List<AudioGroup> _audios = new List<AudioGroup>();
     
     private Dictionary<AudioID, Audio> _soundMap = new Dictionary<AudioID, Audio>();
 
     private void Awake()
     {
-        if (_audiosMusic.Count != 0)
+        if (_audios.Count != 0)
             BuildMap();
     }
 
     private void BuildMap()
     {
-        foreach (Audio audio in _audiosMusic)
+        foreach (AudioGroup group in _audios)
         {
-            audio.SetMixerGroup(_mixerGroupMusic);
-            _soundMap.TryAdd(audio.Type, audio);
-        }
-
-        foreach (Audio audio in _audiosSFX)
-        {
-            audio.SetMixerGroup(_mixerGroupSFX);
-            _soundMap.TryAdd(audio.Type, audio);
+            foreach (Audio audio in group.Audios)
+            {
+                audio.SetMixerGroup(group.MixerGroup);
+                _soundMap.TryAdd(audio.AudioID, audio);
+            }
         }
     }
     

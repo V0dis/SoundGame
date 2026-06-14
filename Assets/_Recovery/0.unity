@@ -152,6 +152,7 @@ Transform:
   - {fileID: 739993313}
   - {fileID: 139421449}
   - {fileID: 1311074391}
+  - {fileID: 1473669012}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &42526063
@@ -166,7 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1002c92cd9f919347b79185df0e00dd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  _library: {fileID: 739993314}
+  _library: {fileID: 739993315}
   _pool: {fileID: 139421448}
   _checkAudio: 1
 --- !u!1 &132635163
@@ -434,19 +435,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 307904170}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 42526059}
-        m_TargetAssemblyTypeName: SoundHundler, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
+      m_Calls: []
 --- !u!114 &307904170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -497,6 +486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9a61312d3d04d87a6bef6ad30cf5e36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  audioPlayer: {fileID: 42526063}
   clickSound: 1
 --- !u!1 &330585543
 GameObject:
@@ -1176,22 +1166,10 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0.8
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1311074392}
-        m_TargetAssemblyTypeName: SoundMaster, Assembly-CSharp
-        m_MethodName: SetMasterVolume
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
+      m_Calls: []
 --- !u!1 &724006934
 GameObject:
   m_ObjectHideFlags: 0
@@ -1276,7 +1254,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 739993313}
-  - component: {fileID: 739993314}
+  - component: {fileID: 739993315}
   m_Layer: 0
   m_Name: AudioLibrary
   m_TagString: Untagged
@@ -1299,7 +1277,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 42526061}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &739993314
+--- !u!114 &739993315
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1310,25 +1288,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8dc3f80d7bf54f33a87b42bd6742991a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
-  _audioType: 0
+  m_EditorClassIdentifier: Assembly-CSharp::AudioLibrary
   _audios:
-  - _type: 1
-    _clip: {fileID: 8300000, guid: f5d7ac0c677e77d47a4a9b5b37d76782, type: 3}
-    _volume: 1
-    _loop: 0
-  - _type: 0
-    _clip: {fileID: 8300000, guid: 9c2d11ccaaccde343a99a4b262614428, type: 3}
-    _volume: 1
-    _loop: 0
-  - _type: 2
-    _clip: {fileID: 8300000, guid: 03f55b80d55cb8b41b382122fd9f85ae, type: 3}
-    _volume: 1
-    _loop: 0
-  - _type: 3
-    _clip: {fileID: 0}
-    _volume: 0
-    _loop: 0
+  - _mixerGroup: {fileID: -3038782870236489769, guid: f1a7f69642cec494a8951dbc611d2b91, type: 2}
+    _audios:
+    - _audioID: 3
+      _clip: {fileID: 8300000, guid: 7c5d3e22b92ca744b8f75245115a8b1f, type: 3}
+      _volume: 1
+      _loop: 1
+  - _mixerGroup: {fileID: 526512430115520282, guid: f1a7f69642cec494a8951dbc611d2b91, type: 2}
+    _audios:
+    - _audioID: 0
+      _clip: {fileID: 8300000, guid: 9c2d11ccaaccde343a99a4b262614428, type: 3}
+      _volume: 1
+      _loop: 0
+    - _audioID: 1
+      _clip: {fileID: 8300000, guid: f5d7ac0c677e77d47a4a9b5b37d76782, type: 3}
+      _volume: 1
+      _loop: 0
+    - _audioID: 2
+      _clip: {fileID: 8300000, guid: 03f55b80d55cb8b41b382122fd9f85ae, type: 3}
+      _volume: 1
+      _loop: 0
 --- !u!1 &779800107
 GameObject:
   m_ObjectHideFlags: 0
@@ -1513,7 +1494,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_SizeDelta: {x: -20, y: -60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &830317192
 GameObject:
@@ -1735,7 +1716,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_SizeDelta: {x: -20, y: -60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &865452965
 GameObject:
@@ -1983,7 +1964,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_SizeDelta: {x: -20, y: -60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1232692192
 GameObject:
@@ -2171,50 +2152,6 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1285570888
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1285570890}
-  - component: {fileID: 1285570889}
-  m_Layer: 0
-  m_Name: Input
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1285570889
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1285570888}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7912761d0854ca54aa6751fa7f72251d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SliderListener
---- !u!4 &1285570890
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1285570888}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1169.7778, y: 693.5714, z: 5.22405}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1311074390
 GameObject:
   m_ObjectHideFlags: 0
@@ -2226,7 +2163,7 @@ GameObject:
   - component: {fileID: 1311074391}
   - component: {fileID: 1311074392}
   m_Layer: 0
-  m_Name: SoundMaster
+  m_Name: VolumeMaster
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2259,7 +2196,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 327e1801f07d92f46bb80c84931d89b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundMaster
-  mixer: {fileID: 24100000, guid: f1a7f69642cec494a8951dbc611d2b91, type: 2}
+  _mixer: {fileID: 24100000, guid: f1a7f69642cec494a8951dbc611d2b91, type: 2}
+  _masterSlider:
+    _slider: {fileID: 600770883}
+    _group: {fileID: 24300002, guid: f1a7f69642cec494a8951dbc611d2b91, type: 2}
+  _otherSliders:
+  - _slider: {fileID: 1982867074}
+    _group: {fileID: -3038782870236489769, guid: f1a7f69642cec494a8951dbc611d2b91, type: 2}
+  - _slider: {fileID: 1489732930}
+    _group: {fileID: 526512430115520282, guid: f1a7f69642cec494a8951dbc611d2b91, type: 2}
 --- !u!1 &1315940230
 GameObject:
   m_ObjectHideFlags: 0
@@ -2469,6 +2414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9a61312d3d04d87a6bef6ad30cf5e36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  audioPlayer: {fileID: 42526063}
   clickSound: 2
 --- !u!1 &1352018013
 GameObject:
@@ -2545,6 +2491,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1352018013}
   m_CullTransparentMesh: 1
+--- !u!1 &1473669011
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1473669012}
+  - component: {fileID: 1473669013}
+  m_Layer: 0
+  m_Name: BGM
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1473669012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473669011}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 42526061}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1473669013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473669011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f985a278316fdbf4e9073839a1302abb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BGM
+  _audioID: 3
+  _audioPlayer: {fileID: 42526063}
 --- !u!1 &1485546985
 GameObject:
   m_ObjectHideFlags: 0
@@ -2711,18 +2703,18 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1311074392}
-        m_TargetAssemblyTypeName: SoundMaster, Assembly-CSharp
-        m_MethodName: SetSFXVolume
-        m_Mode: 0
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 1
+        m_CallState: 2
 --- !u!1 &1659578912
 GameObject:
   m_ObjectHideFlags: 0
@@ -2818,13 +2810,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1315940231}
+  - {fileID: 1934478477}
   - {fileID: 307904168}
   - {fileID: 1780691176}
   - {fileID: 1346944029}
   - {fileID: 600770882}
   - {fileID: 1982867073}
   - {fileID: 1489732929}
-  - {fileID: 1934478477}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3240,6 +3232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9a61312d3d04d87a6bef6ad30cf5e36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  audioPlayer: {fileID: 42526063}
   clickSound: 0
 --- !u!1 &1812002263
 GameObject:
@@ -3426,6 +3419,7 @@ GameObject:
   - component: {fileID: 1934478480}
   - component: {fileID: 1934478479}
   - component: {fileID: 1934478478}
+  - component: {fileID: 1934478481}
   m_Layer: 5
   m_Name: Button ON/OFF
   m_TagString: Untagged
@@ -3496,7 +3490,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1934478479}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
 --- !u!114 &1934478479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3535,6 +3541,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1934478476}
   m_CullTransparentMesh: 1
+--- !u!114 &1934478481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1934478476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adc0fb83ec9146e6be577b95a1a3102d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonOnOffVolume
+  _volumeMaster: {fileID: 1311074392}
 --- !u!1 &1982867072
 GameObject:
   m_ObjectHideFlags: 0
@@ -3625,19 +3644,7 @@ MonoBehaviour:
   m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1311074392}
-        m_TargetAssemblyTypeName: SoundMaster, Assembly-CSharp
-        m_MethodName: SetMusicVolume
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
+      m_Calls: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3647,5 +3654,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1659578916}
   - {fileID: 42526061}
-  - {fileID: 1285570890}
   - {fileID: 527557838}

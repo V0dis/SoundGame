@@ -1,28 +1,12 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Audio;
 
 public class AudioPlayer : MonoBehaviour
 {
-    public static AudioPlayer Instance { get; private set; }
-    
     [SerializeField] private AudioLibrary _library;
     [SerializeField] private AudioPool _pool;
-    [SerializeField] private AudioMixer _mixer;
     [SerializeField] private float _checkAudio = 1f;
-
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-
+    
     public void StartSound(AudioID id)
     {
         AudioSource source = _pool.TryGetAudioSource();
