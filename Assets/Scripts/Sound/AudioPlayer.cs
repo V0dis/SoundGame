@@ -1,46 +1,45 @@
 using System.Collections;
 using UnityEngine;
 
-public class AudioPlayer : MonoBehaviour
+public class AudioPlayer
 {
-    [SerializeField] private AudioLibrary _library;
-    [SerializeField] private AudioPool _pool;
-    [SerializeField] private float _checkAudio = 1f;
+    private AudioPool _pool;
+    private ICoroutineRuner _coroutineRuner;
+
+    public AudioPlayer(AudioPool pool, ICoroutineRuner coroutineRuner)
+    {
+        _pool = pool;
+        _coroutineRuner = coroutineRuner;
+    }
     
-    public void StartSound(AudioID id)
+    public void StartSound(Audio audio)
     {
         AudioSource source = _pool.TryGetAudioSource();
         
         if (source == null)
             return;
         
-        TrySetupAudioSource(source, id);
+        TrySetupAudioSource(source, audio);
         
         source.Play();
         
         if (source.loop == false)
-            StartCoroutine(CheckAudio(source));
+            _coroutineRuner.StartCoroutine(DisableAfterPlay(source));
     }
     
-    private void TrySetupAudioSource(AudioSource source, AudioID id)
+    private void TrySetupAudioSource(AudioSource source, Audio audio)
     {
-        if (_library.TryGetAudio(id, out Audio audio))
-        {
-            source.volume = audio.Volume;
-            source.loop = audio.Loop;
-            source.clip = audio.Clip;
-            source.outputAudioMixerGroup = audio.MixerGroup;
-        }
+        source.volume = audio.Volume;
+        source.loop = audio.Loop;
+        source.clip = audio.Clip;
+        source.outputAudioMixerGroup = audio.MixerGroup;
     }
-    
-    private IEnumerator CheckAudio(AudioSource source)
-    {
-        WaitForSeconds wait = new WaitForSeconds(_checkAudio);
 
-        while (source.isPlaying)
-        {
-            yield return wait;
-        }
+    private IEnumerator DisableAfterPlay(AudioSource source)
+    {
+        float time = source.clip.length;
+        
+        yield return new WaitForSeconds(time);
         
         _pool.ReturnAudioSource(source);
     }
